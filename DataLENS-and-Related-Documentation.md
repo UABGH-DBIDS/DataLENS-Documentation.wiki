@@ -1,4 +1,4 @@
-
+![alt](url)
 <details>
 <summary>
 
@@ -342,3 +342,128 @@ The last found patient reported and recorded at the Point of Care. No historical
 </dl>
 
 </details>
+
+
+Patient Details
+Patient Details cover basic, high level concepts about a patient such as their current age, gender, race etc. Some of this information may change over time but at any given time only one value or code for each category (the most recent value) will be attached to a patient. For demographic values, in most circumstances the most recent or last known value for a demographic value is available for querying in i2b2, therefore date filters cannot be applied to these data items.
+
+Source
+Cerner Impact / PowerChart
+Ethnic Group
+A patient's status as Hispanic or Latino is captured as an ethnicity, not as a race code. The ethnicity value is determined by how the patient identifies themselves and is input into the system at the point of care.
+
+Data Type
+Text
+
+Patient Race
+A patient's race is determined by how the patient has identified on an intake form or survey. A race indicator is input into the system at the point of care.
+
+These values are self-reported by patients.
+We have seen that many patients will change their race/ethnicity over time and researchers may notice one race/ethnicity in a static document and another value in another part of the system.
+Generally you are only seeing the most recently recorded race/ethnicity
+UAB, long ago, considered Hispanic/Latino as a race and you will see that in older data for some patients.
+
+Vital Status
+Vital status serves as an indicator of whether a patient is alive or deceased. This value is determined based off of a combination of a known birth date and the presence or absence of a death date as well as whether or not the patient is marked as "deceased" in Cerner Impact/PowerChart. Some of our satellite systems like Tumor Registry and Transchart, etc., might have death information they’ve gathered as part of their processes but we do not attempt to reconcile someone showing as dead in one system and alive in another.
+
+We don’t have access to the Social Security death SiteMap.
+
+Note!
+Note that death dates are available in i2b2 for those patients who died in a UAB facility or if the death has been reported by a provider or care giver; if a patient dies at home or in another location, the date of death is generally not recorded.
+
+Data Type
+Text
+Alive
+96%
+Between 2010 - 2019 we have about one million patients total presumed to be living and not known to be deceased.
+Deceased
+4%
+Those known to be deceased due to an expiration in the UAB facility or those where the hospital has been notified of a death and it was recorded in the medical record.
+Tip!
+One method of selecting patients who are presumed to be alive is to use the Patient Age of > 0 or between 18 and 100. Those known deceased have an age of -1.
+
+Gender
+A patient's gender is identified by the patient as either Male or Female. A patient’s gender may be unknown if a patient refused to identify or no value was recorded. Unknown values do appear in the result set of "Gender Patient Breakdown"
+
+Data Type
+Text
+
+Home Address
+A patient’s home location is identified as their last reported residence from their last encounter. In i2b2, the most granular level of a patient’s home location available for searching is the ZIP code or City. We often don’t have a good picture data-wise of all the addresses a patient has had and the dates they moved from one home to another.
+
+Data Type
+Numeric and Text
+Available in a Limited and De-identified Data sets
+
+City
+County
+State
+Zip
+Note!
+Street address, email, phone and Census tract are all considered PHI and can extracted with an approved IRB document, but they are not available to query by or view in I2b2.
+
+Census Data
+UAB has retreived the Census block and tract based on the patients last known home address found in the Cerner Data.
+
+Data Type
+Text
+Source
+US Census site
+Us Area Deprivation SiteMap - State Deciles And National Percentiles
+Us Census-American Community Survey
+Us Food Access Research Atlas (Low Access To Healthy Food)
+Note!
+Because of PHI restrictions we are able to allow queries and give the attributes of census blocks but not the block itself, unless your approved IRB allows.
+
+Marital Status
+A patient’s last known marital status (i.e. single, divorced, etc.). No historical data is stored in i2b2.
+
+Data Type
+Text
+
+Patient Age
+A patient’s current age is calculated at the time the query is run by comparing a patient’s birth date and the query date. The resulting value is then rounded down to the nearest whole number. Its important to remember, that there is a portion of the population that does have unknown, default, and incorrect birth dates.
+
+computed for all patients every few weeks inside i2b2, based on the patient’s birth date
+UAB does not have a lot of pediatric clinics/practices, so the number of people currently below 18 is limited
+We do not have Children’s Hospital data in any of our databases
+Example
+For example, a patient that is 17 years old and 11 months will round down to 17 years old, not up to 18 years old.
+Data Type
+Numeric
+
+90+ are usually filtered from cohorts and are likely deceased
+Tip!
+In i2b2 loaded data, Deceased persons have -1 as their current age and will not appear in a query using a range >=0
+
+Patient Social History (Self-Reported)
+While working with a patient, a provider will note any pertinent information about certain aspects of a patient’s social history, such as smoking/tobacco status, alcohol use, sexual history and drug use. The collected information is available in i2b2.
+
+Data Type
+Text
+Abuse
+Abuse, or feelng unsafe at home can be verified as yes or no for patients at the encounter level. This is a patient reported value recorded by a provider at the Point of Care and is not always reported.
+Injuries/Abuse/Neglect In Household
+Safe Place To Go
+Alcohol Use
+Alcohol use can be verified as yes, no or not asked at encounter level. This is a patient reported value recorded by a provider at the Point of Care and is not always reported.
+Tobacco Use
+Tobacco use can be verified in both the historic activity and the patient’s current reported use at the encounter. If a patient answers "yes" for tobacco use, the mode of tobacco use is available for querying in i2b2 (smoked/smokeless) with additional information documented.
+PROMS Data - Patient-Reported Outcomes Measures
+Surveys responses filled out by the patients during certain clinic visits.
+
+Data Type
+Text
+Source
+PRO Data
+Other
+The last found patient reported and recorded at the Point of Care. No historical data is maintained in i2b2.
+
+Living Will/Power of Attorney
+Religion
+Spoken Language
+Pregnancy Status: As of the last load of data the person's Pregnancy Status as displayed in Cerner PowerChart
+There are a couple of ways to determine if someone is currently pregnant, which is what this flag represents – there are OB/GYN tables and we have pregnancy test lab results in another part of i2b2
+We will not know if someone is pregnant unless they have told UAB or been tested.
+We don’t have a foolproof way to know how many children someone has had in the past unless all those children were born at UAB.
+We often do not know the outcome of a pregnancy unless the patient stayed with UAB throughout gestation and delivered here.
