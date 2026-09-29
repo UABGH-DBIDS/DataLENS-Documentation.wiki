@@ -1,3 +1,25 @@
+
+<details>
+<summary>
+
+# i2b2 Training / Tutorials
+
+</summary>
+
+[i2b2 Build a Query Tutorial](https://www.youtube.com/watch?v=bOKx9RmZAP0)
+[i2b2 Constraints Tutorial](https://www.youtube.com/watch?v=ZhLjVQN-Gv0)
+[i2b2 Ontology Tutorial](https://www.youtube.com/watch?v=zJj2ZJNiOqs)
+[i2b2 Previous Queries Tutorial](https://www.youtube.com/watch?v=CyqfbZLQdz8)
+[i2b2 Temporal Query Tutorial](https://www.youtube.com/watch?v=s8FUANvdtoA)
+[i2b2 View Results Tutorial 12162024](https://www.youtube.com/watch?v=OILHIBEst2U)
+[UAB Informatics Institute: i2b2 - Vintage i2b2 Videos (In Memoriam)](https://www.youtube.com/playlist?list=PL87T4o8QDxkbldL8-4SzSZXukOzJnDG9O)
+[i2B2 Web Client Help Documentation](https://i2b2.hs.uab.edu/webclient/help/I2B2_Webclient_Help_v1_8_1.pdf)
+</details>
+
+
+
+
+
 ![alt](url)
 <details>
 <summary>
